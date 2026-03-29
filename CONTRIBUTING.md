@@ -13,12 +13,12 @@ Thanks for your interest in contributing! This guide covers everything you need 
 
 ## Branch Naming
 
-| Type | Pattern | Example |
-|------|---------|---------|
-| Feature | `feat/<short-description>` | `feat/dispute-resolution` |
-| Bug fix | `fix/<short-description>` | `fix/deadline-overflow` |
-| Docs | `docs/<short-description>` | `docs/update-readme` |
-| Chore | `chore/<short-description>` | `chore/bump-deps` |
+| Type    | Pattern                     | Example                   |
+| ------- | --------------------------- | ------------------------- |
+| Feature | `feat/<short-description>`  | `feat/dispute-resolution` |
+| Bug fix | `fix/<short-description>`   | `fix/deadline-overflow`   |
+| Docs    | `docs/<short-description>`  | `docs/update-readme`      |
+| Chore   | `chore/<short-description>` | `chore/bump-deps`         |
 
 ## Workflow
 
@@ -38,22 +38,31 @@ Run these before pushing — CI enforces formatting (`cargo fmt --check --worksp
 ```bash
 cargo fmt --all
 cargo clippy --all-targets -- -D warnings
+cargo build -p escrow --target wasm32-unknown-unknown --release
+cargo build -p factory --target wasm32-unknown-unknown --release
+cargo build -p governance --target wasm32-unknown-unknown --release
+cargo build -p reputation --target wasm32-unknown-unknown --release
 ```
+
+The CI `no-std` job compiles all contracts for `wasm32-unknown-unknown` to guard against accidental `std` usage.
 
 ### Formatting Configuration
 
 The [`rustfmt.toml`](../rustfmt.toml) file at the repository root defines the project's formatting standards, including:
+
 - Edition 2021
 - 100-character line width
 - Module-level import granularity
 - Consistent trailing commas
 
 To format your code:
+
 ```bash
 cargo fmt --all
 ```
 
 To check formatting without making changes:
+
 ```bash
 cargo fmt --all -- --check
 ```
@@ -65,6 +74,7 @@ Before requesting review, confirm:
 - [ ] `cargo fmt --all` passes with no changes
 - [ ] `cargo clippy --all-targets -- -D warnings` passes
 - [ ] `cargo test -p escrow` passes
+- [ ] Contract crates compile for `wasm32-unknown-unknown` in release mode
 - [ ] New behaviour is covered by tests
 - [ ] Relevant docs updated (if applicable)
 
