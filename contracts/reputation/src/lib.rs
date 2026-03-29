@@ -10,6 +10,8 @@
 
 use soroban_sdk::{contract, contractimpl, contracttype, Address, Env};
 
+mod logic;
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 #[contracttype]
@@ -116,9 +118,7 @@ impl ReputationContract {
     /// Returns a computed reputation score: completed * 10 - cancelled * 5 (min 0).
     pub fn get_reputation(env: Env, address: Address) -> u32 {
         let stats = Self::load_stats(&env, &address);
-        let positive = stats.completed * 10;
-        let negative = stats.cancelled * 5;
-        positive.saturating_sub(negative)
+        logic::calculate_reputation_score(stats.completed, stats.cancelled)
     }
 
     fn load_stats(env: &Env, address: &Address) -> ReputationStats {
